@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Management | Gourav</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a class="brand" href="#overview">
+
+            <span class="brand-mark">P</span>
+
+            <span>
+                Product<span class="brand-light">Desk</span>
+                <small>MANAGEMENT SYSTEM</small>
+            </span>
+
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="nav-menu">
+
+            <a class="nav-link active" href="#overview" data-section="overview">
+                <span>▦</span> Overview
+            </a>
+
+            <a class="nav-link" href="#products" data-section="products">
+                <span>▤</span> All Products
+            </a>
+
+            <a class="nav-link" href="#operations" data-section="operations">
+                <span>＋</span> Product Operations
+            </a>
+
+            <a class="nav-link" href="#reports" data-section="reports">
+                <span>▥</span> Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="status-dot"></div>
+
+            <div>
+                <strong>System status</strong>
+                <small>Connected to workspace</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <div class="eyebrow">WORKSPACE / INVENTORY</div>
+                <h1 id="pageTitle">Overview</h1>
+            </div>
+
+            <div class="top-actions">
+
+                <span class="live-pill">
+                    <i></i> Live dashboard
+                </span>
+
+                <div class="avatar">G</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="page-section">
+
+            <div class="welcome-row">
+
+                <div>
+                    <h2>Good to see you.</h2>
+                    <p>Here's what's happening with your products today.</p>
+                </div>
+
+                <button class="btn btn-primary" id="quickAdd">
+                    + Add Product
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <span class="stat-icon purple">▤</span>
+                    </div>
+
+                    <strong id="totalProducts">0</strong>
+
+                    <small>Products in your catalogue</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Units in Stock</span>
+                        <span class="stat-icon blue">▦</span>
+                    </div>
+
+                    <strong id="totalUnits">0</strong>
+
+                    <small>Across all products</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Inventory Value</span>
+                        <span class="stat-icon green">₹</span>
+                    </div>
+
+                    <strong id="inventoryValue">₹0</strong>
+
+                    <small>Price × quantity</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Low Stock Items</span>
+                        <span class="stat-icon orange">!</span>
+                    </div>
+
+                    <strong id="lowStock">0</strong>
+
+                    <small>Quantity of 5 or less</small>
+
+                </article>
+
+            </div>
+
+
+            <!-- RECENT PRODUCTS -->
+
+            <div class="content-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3>Recently Added Products</h3>
+                        <p>Your latest catalogue entries</p>
+                    </div>
+
+                    <button class="text-button" data-go="products">
+                        View All Products →
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>PRODUCT</th>
+                            <th>CATEGORY</th>
+                            <th>PRICE</th>
+                            <th>QUANTITY</th>
+                            <th>STATUS</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="recentRows">
+
+                            <tr>
+                                <td colspan="5" class="empty-cell">
+                                    Loading products...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALL PRODUCTS -->
+
+        <section id="products" class="page-section hidden">
+
+            <div class="section-intro">
+
+                <div>
+                    <h2>All Products</h2>
+                    <p>Browse, search and manage your product catalogue.</p>
+                </div>
+
+                <button class="btn btn-primary" id="addProductBtn">
+                    + Add Product
+                </button>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            id="searchInput"
+                            type="search"
+                            placeholder="Search by product or category..."
+                        >
+
+                    </div>
+
+                    <span class="result-count" id="resultCount">
+                        0 products
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+                            <th>PRODUCT ID</th>
+                            <th>PRODUCT NAME</th>
+                            <th>CATEGORY</th>
+                            <th>PRICE</th>
+                            <th>QUANTITY</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="productRows">
+
+                            <tr>
+                                <td colspan="7" class="empty-cell">
+                                    Loading products...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT OPERATIONS -->
+
+        <section id="operations" class="page-section hidden">
+
+            <div class="section-intro">
+
+                <div>
+                    <h2>Product Operations</h2>
+                    <p>Perform product management operations from one place.</p>
+                </div>
+
+            </div>
+
+
+            <div class="operation-grid">
+
+
+                <!-- CREATE -->
+
+                <article class="operation-card">
+
+                    <div class="op-icon purple">＋</div>
+
+                    <h3>Create Product</h3>
+
+                    <p>
+                        Add a new product with its category,
+                        price and available quantity.
+                    </p>
+
+                    <button class="btn btn-primary" id="createOperation">
+                        Create Product
+                    </button>
+
+                </article>
+
+
+                <!-- READ -->
+
+                <article class="operation-card">
+
+                    <div class="op-icon blue">⌕</div>
+
+                    <h3>Read Product</h3>
+
+                    <p>
+                        Find a product using its unique Product ID.
+                    </p>
+
+                    <form id="readForm" class="inline-form">
+
+                        <input
+                            type="number"
+                            min="1"
+                            id="readId"
+                            placeholder="Enter Product ID"
+                            required
+                        >
+
+                        <button class="btn btn-secondary">
+                            Find Product
+                        </button>
+
+                    </form>
+
+                    <div id="readResult" class="operation-result"></div>
+
+                </article>
+
+
+                <!-- UPDATE -->
+
+                <article class="operation-card">
+
+                    <div class="op-icon green">✎</div>
+
+                    <h3>Update Product</h3>
+
+                    <p>
+                        Change an existing product's name,
+                        category, price or quantity.
+                    </p>
+
+                    <form id="updateForm" class="inline-form">
+
+                        <input
+                            type="number"
+                            min="1"
+                            id="updateId"
+                            placeholder="Enter Product ID"
+                            required
+                        >
+
+                        <button class="btn btn-secondary">
+                            Load to Edit
+                        </button>
+
+                    </form>
+
+                </article>
+
+
+                <!-- DELETE -->
+
+                <article class="operation-card">
+
+                    <div class="op-icon red">×</div>
+
+                    <h3>Delete Product</h3>
+
+                    <p>
+                        Remove a product from the catalogue
+                        using its unique Product ID.
+                    </p>
+
+                    <form id="deleteForm" class="inline-form">
+
+                        <input
+                            type="number"
+                            min="1"
+                            id="deleteId"
+                            placeholder="Enter Product ID"
+                            required
+                        >
+
+                        <button class="btn btn-danger">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+
+        <section id="reports" class="page-section hidden">
+
+            <div class="section-intro">
+
+                <div>
+                    <h2>Reports & Insights</h2>
+                    <p>Generate reports using your product information.</p>
+                </div>
+
+            </div>
+
+
+            <div class="report-grid">
+
+
+                <!-- PRICE REPORT -->
+
+                <article class="content-card report-card">
+
+                    <div class="report-symbol purple">₹</div>
+
+                    <h3>Minimum Price Report</h3>
+
+                    <p>
+                        Find products priced at or above a minimum amount.
+                    </p>
+
+                    <form id="priceReport" class="report-form">
+
+                        <label for="minPrice">Minimum Price (₹)</label>
+
+                        <input
+                            id="minPrice"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="e.g. 1000"
+                            required
+                        >
+
+                        <button class="btn btn-primary">
+                            Generate Report
+                        </button>
+
+                    </form>
+
+                </article>
+
+
+                <!-- CATEGORY REPORT -->
+
+                <article class="content-card report-card">
+
+                    <div class="report-symbol blue">▦</div>
+
+                    <h3>Category Report</h3>
+
+                    <p>
+                        View all products belonging to a selected category.
+                    </p>
+
+                    <form id="categoryReport" class="report-form">
+
+                        <label for="categoryName">Category</label>
+
+                        <input
+                            id="categoryName"
+                            type="text"
+                            placeholder="e.g. Electronics"
+                            required
+                        >
+
+                        <button class="btn btn-primary">
+                            Generate Report
+                        </button>
+
+                    </form>
+
+                </article>
+
+
+                <!-- STOCK REPORT -->
+
+                <article class="content-card report-card">
+
+                    <div class="report-symbol green">↗</div>
+
+                    <h3>Top Stock Report</h3>
+
+                    <p>
+                        Show products with the highest available stock.
+                    </p>
+
+                    <form id="stockReport" class="report-form">
+
+                        <label for="stockLimit">Number of Products</label>
+
+                        <input
+                            id="stockLimit"
+                            type="number"
+                            min="1"
+                            max="100"
+                            value="5"
+                            required
+                        >
+
+                        <button class="btn btn-primary">
+                            Generate Report
+                        </button>
+
+                    </form>
+
+                </article>
+
+            </div>
+
+
+            <!-- REPORT RESULTS -->
+
+            <div class="content-card report-results">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3 id="reportTitle">Report Results</h3>
+
+                        <p id="reportSubtitle">
+                            Your generated report will appear here.
+                        </p>
+                    </div>
+
+                    <button class="text-button" id="clearReport">
+                        Clear Results
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>PRODUCT</th>
+                            <th>CATEGORY</th>
+                            <th>PRICE</th>
+                            <th>QUANTITY</th>
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="reportRows">
+
+                            <tr>
+                                <td colspan="5" class="empty-cell">
+                                    No report generated yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            ProductDesk
+            <span>•</span>
+            Product Management System
+
+            <span class="footer-right">
+                Built with Spring Boot & MySQL
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / UPDATE PRODUCT MODAL -->
+
+<div class="modal-backdrop hidden" id="productModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <div class="eyebrow">PRODUCT CATALOGUE</div>
+                <h2 id="modalTitle">Add New Product</h2>
+            </div>
+
+            <button class="close-btn" id="closeModal">×</button>
+
+        </div>
+
+
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+
+            <div class="form-grid">
+
+                <div class="field full">
+
+                    <label for="productName">Product Name</label>
+
+                    <input
+                        id="productName"
+                        maxlength="100"
+                        placeholder="Enter product name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label for="productCategory">Category</label>
+
+                    <input
+                        id="productCategory"
+                        maxlength="50"
+                        placeholder="e.g. Electronics"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="productPrice">Price (₹)</label>
+
+                    <input
+                        id="productPrice"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="0.00"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="productQuantity">Quantity</label>
+
+                    <input
+                        id="productQuantity"
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="cancelModal">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="saveProduct">
+                    Save Product
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- CUSTOM DELETE CONFIRMATION MODAL -->
+
+<div class="modal-backdrop hidden" id="deleteModal">
+
+    <div class="delete-modal">
+
+        <div class="delete-warning-icon">
+            !
+        </div>
+
+        <h2>Delete Product?</h2>
+
+        <p class="delete-description">
+            Are you sure you want to delete this product?
+            This action cannot be undone.
+        </p>
+
+
+        <div class="delete-product-info">
+
+            <span>PRODUCT DETAILS</span>
+
+            <strong id="deleteProductName">Product Name</strong>
+
+            <small id="deleteProductId">Product ID: #0</small>
+
+        </div>
+
+
+        <div class="delete-modal-actions">
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelDelete">
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="btn confirm-delete-btn"
+                id="confirmDelete">
+                Delete Product
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+
+<div id="toast" class="toast" role="status"></div>
+
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
